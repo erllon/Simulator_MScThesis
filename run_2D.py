@@ -274,7 +274,7 @@ if __name__ == "__main__":
   _K_o = 1.2
 
 
-  N_mins = 6
+  N_mins = 50
   file_path = r'json_files\test_2D.json'
   dt = 0.01
 
@@ -313,7 +313,7 @@ if __name__ == "__main__":
   write_to_file(file_path, data)
   
   fig = plt.figure(figsize=(5,5), tight_layout=True)
-  fig.canvas.set_window_title(f"Deployment {file_path[:-5]}")
+  fig.canvas.manager.set_window_title(f"Deployment {file_path[:-5]}")
   
   if plot_properties:
     if _animate:
@@ -325,7 +325,7 @@ if __name__ == "__main__":
       ax1_3.title.set_text(r"$\xi$ from neighbors")
     else:
       fig2 = plt.figure(figsize=(5,5), tight_layout=True)
-      fig2.canvas.set_window_title(f"Properties {file_path[:-5]}")
+      fig2.canvas.manager.set_window_title(f"Properties {file_path[:-5]}")
 
       ax1_1 = fig.add_subplot(1,1,1)
       ax2_1 = fig2.add_subplot(2,1,1)
@@ -434,7 +434,7 @@ if __name__ == "__main__":
       ax.legend(ncol=2, prop={'size': 9})
       ax.axis('equal')  
   fig_uniformity = plt.figure(figsize=(5,5))
-  fig_uniformity.canvas.set_window_title(f"Uniformity {file_path[:-5]}")
+  fig_uniformity.canvas.manager.set_window_title(f"Uniformity {file_path[:-5]}")
 
   ax_uniformity = fig_uniformity.add_subplot(1,1,1)
   ax_uniformity.set(

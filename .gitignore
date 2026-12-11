@@ -130,3 +130,7 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# C++ build
+cpp/build/
+json_files/test_2D.json

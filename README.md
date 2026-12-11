@@ -31,6 +31,19 @@ This simulator was developed as part of my master thesis within Cybernetics and 
    ```
 2. Install required packages (see above)
 
+<!-- C++ VERSION -->
+## C++ version (`cpp/`)
+The simulator has been ported to C++17 (Eigen, nlohmann/json, and Matplot++ for plotting). Dependencies are downloaded by CMake if they are not installed. Plotting needs [gnuplot](http://www.gnuplot.info/) at runtime.
+```sh
+cmake -S cpp -B cpp/build
+cmake --build cpp/build --config Release
+# run from the repository root so that json_files/ is found
+cpp/build/run_1D        # --no-plot, --seed N, --out FILE.json
+cpp/build/run_2D        # also --env NAME (e.g. stripa, obs_zig_zag), --delta-expl-angle RAD
+cpp/build/repeat_deployment json_files/test_1D.json
+```
+Configure with `-DSIM_ENABLE_PLOTTING=OFF` to build only the simulation (no Matplot++/gnuplot). The executables write the same .json format as the Python scripts. The animated replay/save of the Python version is not ported.
+
 <!-- USAGE EXAMPLES -->
 ## Usage
 * _run_1D.py_ will simulate the 1D potential field approach

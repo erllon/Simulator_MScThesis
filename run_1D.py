@@ -161,7 +161,7 @@ if __name__ == "__main__":
   _d_none = 2.5
   _K_o = 0.9
 
-  N_mins = 6
+  N_mins = 20
   file_path = r'json_files\test_1D.json'
   dt = 0.01
 
@@ -201,7 +201,7 @@ if __name__ == "__main__":
   write_to_file(file_path, data)
   
   fig = plt.figure(figsize=(5,5), tight_layout=True)
-  fig.canvas.set_window_title(f"Deployment {file_path[:-5]}")
+  fig.canvas.manager.set_window_title(f"Deployment {file_path[:-5]}")
   
   if plot_properties:
     if _animate:
@@ -211,7 +211,7 @@ if __name__ == "__main__":
       ax1_2.title.set_text(r"$\left\|\| F_{applied} \right\|\|$")      
     else:
       fig2 = plt.figure(figsize=(5,5))
-      fig2.canvas.set_window_title(f"Properties {file_path[:-5]}")
+      fig2.canvas.manager.set_window_title(f"Properties {file_path[:-5]}")
 
       ax1_1 = fig.add_subplot(1,1,1)
       ax2_1 = fig2.add_subplot(2,1,1)

@@ -65,7 +65,7 @@ else:
     )
 
 folder_path = r'json_files'
-file_name = r'\test_1D.json'
+file_name = r'\test_2D.json'
 
 file_path = folder_path + file_name
 print(f"Reading json-file: '{file_path}'")
@@ -137,7 +137,7 @@ fig = plt.figure(figsize=(5,4))
 #zig_zag: figsize=(5.3, 3.7)
 #open: figsize=(5,5)
 #stripa: figsize=(5,4)
-fig.canvas.set_window_title('Replay')
+fig.canvas.manager.set_window_title('Replay')
 
 if plot_propterties:
     if _animate:
@@ -149,9 +149,9 @@ if plot_propterties:
         ax1_3.title.set_text(r"$\xi$ from neighbors")
     else:
         fig2 = plt.figure(figsize=(5.2,3))
-        fig2.canvas.set_window_title('Replay force')
+        fig2.canvas.manager.set_window_title('Replay force')
         fig3 = plt.figure(figsize=(5.2,3))
-        fig3.canvas.set_window_title('Replay xi')
+        fig3.canvas.manager.set_window_title('Replay xi')
         ax1_1 = fig.add_subplot(1,1,1)
         ax2_1 = fig2.add_subplot(1,1,1)
         ax3_1 = fig3.add_subplot(1,1,1)
@@ -257,7 +257,7 @@ else:
         ax.grid(False)
 
 fig_uniformity = plt.figure(figsize=(5.2,3))
-fig_uniformity.canvas.set_window_title('Replay uniformity')
+fig_uniformity.canvas.manager.set_window_title('Replay uniformity')
 
 ax_uniformity = fig_uniformity.add_subplot(1,1,1)
 ax_uniformity.set(
